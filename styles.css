@@ -1278,149 +1278,132 @@ main,
     display: none !important;
   }
 }
-/* =========================================
-   STARLIGHT - FIX DEFINITIVO ESTRELLAS
-   ========================================= */
 
-/* Desactivar los meteoros anteriores que estaban
-   escondidos detrás del contenido */
+/* ==========================================================
+   STARLIGHT · METEOROS GLOBALES
+   Cruzan la pantalla en todas las secciones mientras se navega.
+   ========================================================== */
+
+/* El fondo espacial pasa por delante del contenido para que
+   los meteoros se vean en toda la página, no solo en la portada. */
+.space-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Conserva el cielo de estrellas, muy suave, sin tapar el texto. */
+.space-backdrop .space-layer {
+  z-index: -1 !important;
+  opacity: .14 !important;
+  pointer-events: none !important;
+}
+
+/* Dos meteoros globales con direcciones y tiempos distintos. */
 .space-backdrop::before,
 .space-backdrop::after {
-    content: none !important;
-    display: none !important;
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 10 !important;
+  width: 185px;
+  height: 2px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+  will-change: transform, opacity;
 }
 
-/* ESTRELLAS FUGACES EN LA PORTADA */
-.hero {
-    position: relative;
-    isolation: isolate;
+.space-backdrop::before {
+  top: -8%;
+  left: -20%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(32, 207, 255, .25) 35%,
+    rgba(32, 207, 255, .98) 75%,
+    #ffffff 100%
+  );
+  box-shadow:
+    0 0 7px rgba(32, 207, 255, .95),
+    0 0 17px rgba(141, 85, 255, .8);
+  animation: globalMeteorBlue 12s linear 1s infinite;
 }
 
-.hero::before,
-.hero::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    display: block;
-    width: 155px;
-    height: 2px;
-    border-radius: 50px;
+.space-backdrop::after {
+  top: -8%;
+  left: 110%;
+  width: 165px;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 79, 200, .98) 28%,
+    rgba(255, 79, 200, .25) 70%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 7px rgba(255, 79, 200, .95),
+    0 0 17px rgba(141, 85, 255, .8);
+  animation: globalMeteorPink 15s linear 5.2s infinite;
+}
+
+/* Cruza desde arriba a la izquierda hacia abajo a la derecha. */
+@keyframes globalMeteorBlue {
+  0% {
     opacity: 0;
-    pointer-events: none;
-    transform-origin: left center;
-    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0) rotate(32deg);
+  }
+  3% {
+    opacity: .98;
+  }
+  18% {
+    opacity: 0;
+    transform: translate3d(145vw, 110vh, 0) rotate(32deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(145vw, 110vh, 0) rotate(32deg);
+  }
 }
 
-.hero::before {
-    top: 10%;
-    left: 6%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(32,207,255,.35),
-        #20cfff,
-        white
-    );
-    box-shadow:
-        0 0 7px #20cfff,
-        0 0 16px #8d55ff;
-
-    animation: starlightMeteorOne 8s linear 1s infinite;
+/* Cruza desde arriba a la derecha hacia abajo a la izquierda. */
+@keyframes globalMeteorPink {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(148deg);
+  }
+  3% {
+    opacity: .98;
+  }
+  18% {
+    opacity: 0;
+    transform: translate3d(-145vw, 110vh, 0) rotate(148deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-145vw, 110vh, 0) rotate(148deg);
+  }
 }
 
-.hero::after {
-    top: 28%;
-    left: 76%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,79,200,.35),
-        #ff4fc8,
-        white
-    );
-    box-shadow:
-        0 0 7px #ff4fc8,
-        0 0 16px #8d55ff;
-
-    animation: starlightMeteorTwo 11s linear 3.5s infinite;
-}
-
-/* Mantener el contenido por encima de las estrellas */
-.hero-content,
-.hero-car,
-.hero .scroll-cue {
-    position: relative;
-    z-index: 2;
-}
-
-.hero .scroll-cue {
-    position: absolute;
-}
-
-/* Trayectoria de la primera estrella */
-@keyframes starlightMeteorOne {
-    0%, 8% {
-        opacity: 0;
-        transform: translate3d(0,0,0) rotate(35deg);
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    25% {
-        opacity: 0;
-        transform: translate3d(75vw,65vh,0) rotate(35deg);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate3d(75vw,65vh,0) rotate(35deg);
-    }
-}
-
-/* Trayectoria de la segunda estrella */
-@keyframes starlightMeteorTwo {
-    0%, 8% {
-        opacity: 0;
-        transform: translate3d(0,0,0) rotate(32deg);
-    }
-
-    11% {
-        opacity: 1;
-    }
-
-    26% {
-        opacity: 0;
-        transform: translate3d(-75vw,55vh,0) rotate(32deg);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate3d(-75vw,55vh,0) rotate(32deg);
-    }
-}
-
-/* Recuperar los meteoros de las demás secciones */
-.section:not(.hero)::after {
-    display: block !important;
-    pointer-events: none;
-}
-
-/* Adaptación a móviles */
+/* Tamaño y recorrido adaptados a móviles. */
 @media (max-width: 680px) {
-    .hero::before,
-    .hero::after {
-        width: 95px;
-    }
+  .space-backdrop::before {
+    width: 115px;
+  }
+
+  .space-backdrop::after {
+    width: 100px;
+  }
 }
 
-/* Respeto a la preferencia de movimiento reducido */
+/* Respeta la preferencia del sistema para reducir movimiento. */
 @media (prefers-reduced-motion: reduce) {
-    .hero::before,
-    .hero::after {
-        animation: none !important;
-        opacity: .7;
-        transform: rotate(35deg);
-    }
+  .space-backdrop::before,
+  .space-backdrop::after {
+    animation: none !important;
+    display: none !important;
+  }
 }
