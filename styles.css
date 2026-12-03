@@ -1189,3 +1189,92 @@ body::before {
     max-width: 880px !important;
   }
 }
+.space-backdrop {
+  z-index: 0 !important;
+  overflow: hidden;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.space-backdrop::before,
+.space-backdrop::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 145px;
+  height: 2px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.space-backdrop::before {
+  top: 8%;
+  left: 8%;
+  background: linear-gradient(
+    90deg, transparent,
+    rgba(32,207,255,.18),
+    rgba(32,207,255,.95),
+    white
+  );
+  box-shadow: 0 0 6px #20cfff, 0 0 14px #8d55ff;
+  animation: starlightMeteorOne 9.5s linear 1s infinite;
+}
+
+.space-backdrop::after {
+  top: 16%;
+  left: 64%;
+  width: 125px;
+  background: linear-gradient(
+    90deg, transparent,
+    rgba(255,79,200,.18),
+    rgba(255,79,200,.95),
+    white
+  );
+  box-shadow: 0 0 6px #ff4fc8, 0 0 14px #8d55ff;
+  animation: starlightMeteorTwo 12s linear 4.2s infinite;
+}
+
+@keyframes starlightMeteorOne {
+  0%, 5% {
+    opacity: 0;
+    transform: translate3d(0,0,0) rotate(35deg);
+  }
+  8% { opacity: .95; }
+  20%, 100% {
+    opacity: 0;
+    transform: translate3d(52vw,48vh,0) rotate(35deg);
+  }
+}
+
+@keyframes starlightMeteorTwo {
+  0%, 7% {
+    opacity: 0;
+    transform: translate3d(0,0,0) rotate(32deg);
+  }
+  10% { opacity: .92; }
+  23%, 100% {
+    opacity: 0;
+    transform: translate3d(-58vw,62vh,0) rotate(32deg);
+  }
+}
+
+@media (max-width: 680px) {
+  .space-backdrop::before { width: 95px; }
+  .space-backdrop::after { width: 82px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-backdrop::before,
+  .space-backdrop::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
