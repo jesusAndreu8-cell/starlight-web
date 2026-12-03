@@ -1278,3 +1278,149 @@ main,
     display: none !important;
   }
 }
+/* =========================================
+   STARLIGHT - FIX DEFINITIVO ESTRELLAS
+   ========================================= */
+
+/* Desactivar los meteoros anteriores que estaban
+   escondidos detrás del contenido */
+.space-backdrop::before,
+.space-backdrop::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* ESTRELLAS FUGACES EN LA PORTADA */
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    display: block;
+    width: 155px;
+    height: 2px;
+    border-radius: 50px;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: left center;
+    will-change: transform, opacity;
+}
+
+.hero::before {
+    top: 10%;
+    left: 6%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(32,207,255,.35),
+        #20cfff,
+        white
+    );
+    box-shadow:
+        0 0 7px #20cfff,
+        0 0 16px #8d55ff;
+
+    animation: starlightMeteorOne 8s linear 1s infinite;
+}
+
+.hero::after {
+    top: 28%;
+    left: 76%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,79,200,.35),
+        #ff4fc8,
+        white
+    );
+    box-shadow:
+        0 0 7px #ff4fc8,
+        0 0 16px #8d55ff;
+
+    animation: starlightMeteorTwo 11s linear 3.5s infinite;
+}
+
+/* Mantener el contenido por encima de las estrellas */
+.hero-content,
+.hero-car,
+.hero .scroll-cue {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .scroll-cue {
+    position: absolute;
+}
+
+/* Trayectoria de la primera estrella */
+@keyframes starlightMeteorOne {
+    0%, 8% {
+        opacity: 0;
+        transform: translate3d(0,0,0) rotate(35deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0;
+        transform: translate3d(75vw,65vh,0) rotate(35deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(75vw,65vh,0) rotate(35deg);
+    }
+}
+
+/* Trayectoria de la segunda estrella */
+@keyframes starlightMeteorTwo {
+    0%, 8% {
+        opacity: 0;
+        transform: translate3d(0,0,0) rotate(32deg);
+    }
+
+    11% {
+        opacity: 1;
+    }
+
+    26% {
+        opacity: 0;
+        transform: translate3d(-75vw,55vh,0) rotate(32deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-75vw,55vh,0) rotate(32deg);
+    }
+}
+
+/* Recuperar los meteoros de las demás secciones */
+.section:not(.hero)::after {
+    display: block !important;
+    pointer-events: none;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 680px) {
+    .hero::before,
+    .hero::after {
+        width: 95px;
+    }
+}
+
+/* Respeto a la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after {
+        animation: none !important;
+        opacity: .7;
+        transform: rotate(35deg);
+    }
+}
